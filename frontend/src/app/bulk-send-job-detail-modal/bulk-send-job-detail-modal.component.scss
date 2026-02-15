@@ -1,0 +1,119 @@
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #666;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 8px 0 0;
+  }
+}
+
+.error {
+  color: #f44336;
+}
+
+.job-details {
+  min-width: 500px;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 12px;
+
+  .label {
+    font-weight: 500;
+    min-width: 100px;
+    color: #666;
+  }
+
+  .value {
+    flex: 1;
+
+    &.message {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  }
+}
+
+.progress-bar {
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  mat-progress-bar {
+    flex: 1;
+  }
+
+  .progress-text {
+    min-width: 40px;
+    text-align: right;
+    font-weight: 500;
+    color: #1976d2;
+  }
+}
+
+.tickets-section {
+  margin-top: 24px;
+
+  h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.tickets-table-container {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.tickets-table {
+  width: 100%;
+}
+
+.ticket-status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-transform: capitalize;
+
+  &.ticket-succeeded {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.ticket-failed {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+
+  &.ticket-pending {
+    background-color: #fff3e0;
+    color: #e65100;
+  }
+}
+
+.pending-text {
+  color: #999;
+  font-style: italic;
+}
+
+mat-dialog-content {
+  max-height: 60vh;
+  overflow: auto;
+}

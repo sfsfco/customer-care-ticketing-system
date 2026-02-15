@@ -1,0 +1,22 @@
+<div id="container" *ngIf="ticket$ | async as ticket">
+  <!-- Header: Ticket info and resolve action -->
+  <app-ticket-header
+    [ticket]="ticket"
+    (resolve)="onResolveTicket($event)"
+  ></app-ticket-header>
+
+  <mat-divider></mat-divider>
+
+  <!-- Messages list -->
+  <app-ticket-messages
+    [messages]="(messages$ | async) || []"
+  ></app-ticket-messages>
+
+  <mat-divider></mat-divider>
+
+  <!-- Message form -->
+  <app-ticket-message-form
+    [disabled]="ticket.status === 'resolved'"
+    (messageSend)="onSendMessage($event)"
+  ></app-ticket-message-form>
+</div>

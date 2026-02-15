@@ -1,0 +1,47 @@
+.messages {
+  padding: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+
+  &.operator {
+    background-color: #e3f2fd;
+    margin-left: 20%;
+  }
+
+  &.customer {
+    background-color: #f5f5f5;
+    margin-right: 20%;
+  }
+}
+
+.message-sender {
+  font-weight: 500;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.message-date {
+  font-size: 11px;
+  color: #999;
+  margin-top: 8px;
+  text-align: right;
+}
+
+.empty-state {
+  text-align: center;
+  color: #999;
+  padding: 32px;
+}

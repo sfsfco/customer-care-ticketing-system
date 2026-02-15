@@ -1,0 +1,54 @@
+<div id="container">
+  <div id="filter" *ngIf="filterStatus">
+    <div class="filter-row">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Filter</mat-label>
+        <mat-select [formControl]="filterStatus">
+          <mat-option value="all">All</mat-option>
+          <mat-option value="resolved">Resolved</mat-option>
+          <mat-option value="unresolved">Unresolved</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button
+        mat-raised-button
+        color="primary"
+        class="bulk-send-btn"
+        [disabled]="!hasSelection"
+        (click)="onBulkSendClick()"
+      >
+        Bulk send
+      </button>
+    </div>
+    <div class="selection-actions" *ngIf="ticketsList.length > 0">
+      <button mat-button color="primary" (click)="selectAllUnresolved()" class="select-all-btn">
+        Select all unresolved
+      </button>
+      <button mat-button *ngIf="hasSelection" (click)="clearSelection()" class="clear-btn">
+        Clear ({{ selectionCount }})
+      </button>
+    </div>
+  </div>
+  <div id="tickets">
+    <mat-nav-list>
+      <mat-list-item
+        *ngFor="let item of ticketsList"
+        [class.active-link]="item.selected"
+        [class.selected]="item.selected"
+      >
+        <div class="ticket-item">
+          <mat-checkbox
+            [checked]="item.selected"
+            (change)="toggleTicketSelection(item, $event)"
+            (click)="$event.stopPropagation()"
+            [disabled]="item.status === 'resolved'"
+            class="ticket-checkbox"
+          ></mat-checkbox>
+          <a [routerLink]="['tickets', item.id]" class="ticket-link">
+            <span class="ticket-subject">{{ item.subject }}</span>
+            <span class="ticket-status">{{ item.status }}</span>
+          </a>
+        </div>
+      </mat-list-item>
+    </mat-nav-list>
+  </div>
+</div>

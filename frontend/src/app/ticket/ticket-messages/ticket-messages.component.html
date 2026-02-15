@@ -1,0 +1,22 @@
+<div class="messages">
+  <div
+    *ngFor="let message of messages; trackBy: trackByMessage"
+    class="message"
+    [class.operator]="message.senderType === 'operator'"
+    [class.customer]="message.senderType === 'customer'"
+  >
+    <div class="message-sender">
+      {{ message.senderType | titlecase }}
+    </div>
+    <div class="message-text">
+      {{ message.text }}
+    </div>
+    <div class="message-date">
+      {{ message.createdAt | date : 'medium' }}
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="messages.length === 0">
+    No messages yet
+  </div>
+</div>

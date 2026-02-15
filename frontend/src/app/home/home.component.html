@@ -1,0 +1,19 @@
+<div id="main-container">
+  <mat-toolbar class="mat-elevation-z2" color="primary">
+    <span>Customer Care System</span>
+    <span class="spacer"></span>
+    <a mat-button routerLink="/bulk-send-history">
+      <mat-icon>history</mat-icon>
+      Bulk send history
+    </a>
+  </mat-toolbar>
+  <div id="bottom-container">
+    <div id="tickets-list">
+      <app-tickets-list></app-tickets-list>
+    </div>
+    <mat-divider vertical></mat-divider>
+    <div id="ticket">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

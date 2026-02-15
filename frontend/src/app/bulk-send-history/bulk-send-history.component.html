@@ -1,0 +1,77 @@
+<div class="bulk-send-history">
+  <mat-toolbar color="primary">
+    <button mat-icon-button routerLink="/">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span>Bulk Send History</span>
+  </mat-toolbar>
+
+  <div class="content">
+    <div class="loading" *ngIf="isLoading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Loading jobs...</p>
+    </div>
+
+    <div class="error" *ngIf="error && !isLoading">
+      <mat-icon>error</mat-icon>
+      <p>{{ error }}</p>
+    </div>
+
+    <div class="empty-state" *ngIf="!isLoading && !error && jobs.length === 0">
+      <mat-icon>inbox</mat-icon>
+      <p>No bulk send jobs found</p>
+    </div>
+
+    <table
+      mat-table
+      [dataSource]="jobs"
+      class="jobs-table"
+      *ngIf="!isLoading && !error && jobs.length > 0"
+    >
+      <!-- Job ID Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Job Id</th>
+        <td mat-cell *matCellDef="let job">{{ job.id }}</td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let job">
+          <span class="status-badge" [ngClass]="getStatusClass(job.status)">
+            {{ getStatusDisplay(job) }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Updated At Column -->
+      <ng-container matColumnDef="updatedAt">
+        <th mat-header-cell *matHeaderCellDef>Updated At</th>
+        <td mat-cell *matCellDef="let job">
+          {{ job.updatedAt | date : 'medium' }}
+        </td>
+      </ng-container>
+
+      <!-- Message Column -->
+      <ng-container matColumnDef="message">
+        <th mat-header-cell *matHeaderCellDef>Message</th>
+        <td mat-cell *matCellDef="let job" class="message-cell">
+          {{ truncateMessage(job.messageText) }}
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let job">
+          <button mat-button color="primary" (click)="openJobDetail(job)">
+            more info
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+</div>

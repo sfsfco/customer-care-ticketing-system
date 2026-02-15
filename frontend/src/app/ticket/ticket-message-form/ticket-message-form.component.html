@@ -1,0 +1,14 @@
+<form class="form" [formGroup]="messageForm" (ngSubmit)="onSubmit()">
+  <mat-form-field>
+    <mat-label>Message</mat-label>
+    <input matInput formControlName="text" [readonly]="disabled" />
+  </mat-form-field>
+  <button
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="disabled || messageForm.invalid"
+  >
+    Send
+  </button>
+</form>

@@ -1,0 +1,22 @@
+.ticket-count {
+  margin-bottom: 16px;
+  color: #666;
+}
+
+.message-field {
+  width: 100%;
+}
+
+.error-message {
+  color: #f44336;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+mat-dialog-content {
+  min-width: 400px;
+}
+
+mat-dialog-actions {
+  padding: 16px 0 0 0;
+}

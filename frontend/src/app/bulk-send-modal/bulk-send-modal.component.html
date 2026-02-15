@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>Bulk send</h2>
+
+<mat-dialog-content>
+  <p class="ticket-count">
+    Sending message to <strong>{{ data.ticketIds.length }}</strong> ticket(s)
+  </p>
+
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="message-field">
+      <mat-label>Message</mat-label>
+      <textarea
+        matInput
+        formControlName="message"
+        placeholder="Enter your message..."
+        rows="5"
+      ></textarea>
+      <mat-error *ngIf="form.get('message')?.hasError('required')">
+        Message is required
+      </mat-error>
+    </mat-form-field>
+  </form>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="isSubmitting">
+    Cancel
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="form.invalid || isSubmitting"
+  >
+    <span *ngIf="!isSubmitting">Send</span>
+    <span *ngIf="isSubmitting">Sending...</span>
+  </button>
+</mat-dialog-actions>
